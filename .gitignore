@@ -1,36 +1,34 @@
-# Node modules
 node_modules/
-
-# Build output
 build/
-dist/
-
-# Log files
-*.log
-
-# Environment variables
 .env
-
-# IDE and editor folders
+.env.*
+__pycache__/
+*.log
+.DS_Store
 .vscode/
 .idea/
-*.suo
-*.ntvs_analysis.dat
-*.njsproj
-*.sln
-*.swp
 
-# OS-generated files
-.DS_Store
-Thumbs.db
-
-# Yarn
-yarn-error.log
-yarn-debug.log
-
-# NPM
+# Package-manager lockfiles
 package-lock.json
-npm-debug.log
+npm-shrinkwrap.json
+yarn.lock
+pnpm-lock.yaml
+bun.lock
+bun.lockb
 
-# Typescript
-*.tsbuildinfo
+# Python environments, bytecode, and test/tool caches
+.venv/
+venv/
+env/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Generated frontend and distribution output
+dist/
+coverage/
+*.egg-info/

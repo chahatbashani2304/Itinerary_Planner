@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import './LocalGuide.css';
 
 const LocalGuide = () => {
+    const [submitted, setSubmitted] = useState(false);
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -30,6 +31,7 @@ const LocalGuide = () => {
     const handleSubmit = (e) => {
         e.preventDefault();
         console.log('Form Submitted:', formData);
+        setSubmitted(true);
         // Handle form submission logic (e.g., send data to server)
     };
 
@@ -119,8 +121,12 @@ const LocalGuide = () => {
                 </label>
 
                 <button type="submit">Submit</button>
-                <h2>Successfully Registered!</h2>
-                <p>Thank you for registering as a local guide. We will review your information and get back to you soon.</p>
+                {submitted && (
+                    <>
+                        <h2>Successfully Registered!</h2>
+                        <p>Thank you for registering as a local guide. We will review your information and get back to you soon.</p>
+                    </>
+                )}
             </form>
         </div>
     );

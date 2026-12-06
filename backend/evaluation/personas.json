@@ -1,0 +1,76 @@
+[
+  {
+    "name": "romantic night out from DTU",
+    "query": "romantic evening walk with a quiet atmosphere",
+    "prefs": "romantic evening low medium",
+    "lat": 28.75, "lon": 77.1175, "hour": 21, "budget": "medium",
+    "relevance": {"lodhi-garden": 2, "sunder-nursery": 1, "india-gate": 1}
+  },
+  {
+    "name": "family day with kids",
+    "query": "fun place for kids with rides and animals",
+    "prefs": "entertainment day medium medium",
+    "lat": 28.6139, "lon": 77.2090, "hour": 11, "budget": "medium",
+    "relevance": {"national-zoological-park": 2, "national-rail-museum": 2, "adventure-island": 1}
+  },
+  
+  {"name": "spiritual morning", "split": "dev",
+   "query": "peaceful spiritual place for morning prayer",
+   "prefs": "spiritual morning low low",
+   "lat": 28.6139, "lon": 77.2090, "hour": 7, "budget": "low",
+   "relevance": {"bangla-sahib-gurudwara": 2, "lotus-temple": 1, "iskcon-temple": 1, "jama-masjid": 1, "jhandewalan": 1}},
+
+  {"name": "history buff", "split": "dev",
+   "query": "mughal monuments and old forts",
+   "prefs": "historical day low medium",
+   "lat": 28.6139, "lon": 77.2090, "hour": 10, "budget": "low",
+   "relevance": {"red-fort": 2, "humayun-tomb": 2, "qutub-minar": 2, "jama-masjid": 1, "safdarjung-tomb": 1, "jantar-mantar": 1, "agrasen-ki-baoli": 1}},
+
+  {"name": "bargain shopping", "split": "dev",
+   "query": "markets for bargain shopping and clothes",
+   "prefs": "shopping day low high",
+   "lat": 28.6139, "lon": 77.2090, "hour": 16, "budget": "low",
+   "relevance": {"sarojini-nagar-market": 2, "chandni-chowk": 2, "dilli-haat": 1, "majnu-ka-tila": 1, "connaught-place": 1}},
+
+  {"name": "rainy day indoors", "split": "dev", "rain": true,
+   "query": "indoor things to do when it is raining",
+   "prefs": "educational day medium medium",
+   "lat": 28.6139, "lon": 77.2090, "hour": 14, "budget": "medium",
+   "relevance": {"national-museum": 2, "nehru-planetarium": 2, "select-citywalk-mall": 2, "national-rail-museum": 1, "ski-india": 1, "kingdom-of-dreams": 1}},
+
+  {"name": "street food evening", "split": "dev",
+   "query": "street food and local snacks",
+   "prefs": "cultural evening low high",
+   "lat": 28.6139, "lon": 77.2090, "hour": 19, "budget": "low",
+   "relevance": {"chandni-chowk": 2, "dilli-haat": 2, "majnu-ka-tila": 1, "connaught-place": 1}},
+
+  {"name": "early morning green walk", "split": "dev",
+   "query": "quiet green park for a morning walk",
+   "prefs": "romantic morning low low",
+   "lat": 28.5700, "lon": 77.2100, "hour": 6, "budget": "low",
+   "relevance": {"lodhi-garden": 2, "sunder-nursery": 2, "delhi-ridge": 1, "garden-of-five-senses": 1, "hauz-khas-village": 1}}
+  ,
+  {"name": "gentle elderly parents visit", "split": "holdout",
+   "query": "gentle low walking outing for elderly parents with gardens and benches",
+   "prefs": "romantic morning low low",
+   "lat": 28.5283, "lon": 77.2190, "hour": 11, "budget": "low",
+   "relevance": {"lodhi-garden": 2, "sunder-nursery": 2, "safdarjung-tomb": 1, "garden-of-five-senses": 1, "raj-ghat": 1}},
+
+  {"name": "budget lunchtime date", "split": "holdout",
+   "query": "cheap relaxed lunchtime date with a pleasant daytime atmosphere",
+   "prefs": "romantic day low low",
+   "lat": 28.6139, "lon": 77.2090, "hour": 13, "budget": "low",
+   "relevance": {"garden-of-five-senses": 2, "lodhi-garden": 2, "dilli-haat": 1, "india-gate": 1, "khan-market": 1}},
+
+  {"name": "sunrise photography", "split": "holdout",
+   "query": "sunrise photography at an atmospheric landmark before crowds",
+   "prefs": "historical morning low medium",
+   "lat": 28.5921, "lon": 77.0460, "hour": 5, "budget": "low",
+   "relevance": {"india-gate": 2, "lodhi-garden": 2, "rashtrapati-bhavan": 2, "agrasen-ki-baoli": 1, "raj-ghat": 1}},
+
+  {"name": "late night food after ten", "split": "holdout",
+   "query": "late night food after 10pm from places that stay open",
+   "prefs": "cultural night low high",
+   "lat": 28.6139, "lon": 77.2090, "hour": 23, "budget": "low",
+   "relevance": {"majnu-ka-tila": 2, "hauz-khas-village": 1, "connaught-place": 1, "khan-market": 1, "dlf-cyberhub": 1}}
+]
