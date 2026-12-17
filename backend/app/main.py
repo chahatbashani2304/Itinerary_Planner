@@ -1,25 +1,30 @@
 import time
 import uuid
+import os
+import logging
+
+import redis
+
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
 
 from .db import Base, SessionLocal, engine
-from .models import Itinerary
-from contextlib import asynccontextmanager
-
-from fastapi import FastAPI
+from .models import Itinerary, PoolRequest
+from .schemas import (
+    ItineraryRequest, ItineraryResponse, PlaceResult,
+    PoolRequestIn, PoolRequestOut, RecommendRequest, RecommendResponse,
+)
 
 from .engine.context import fetch_weather
 from .engine.index import PlaceIndex
 from .engine.itinerary import build_itinerary
 from .engine.ranker import UserRequest, rerank
-from .schemas import (
-    ItineraryRequest, ItineraryResponse, PlaceResult,
-    RecommendRequest, RecommendResponse,
-)
 
 state: dict = {}
 WEATHER_TTL_S = 600
+POOL_STREAM = "pool:requests"
+logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
@@ -28,6 +33,11 @@ async def lifespan(app: FastAPI):
     Base.metadata.create_all(engine)
     state["index"] = PlaceIndex.from_file()
     state["weather_cache"] = {}
+    state["place_ids"] = {p["id"] for p in state["index"].places}
+    state["redis"] = redis.Redis.from_url(
+        os.environ.get("REDIS_URL", "redis://localhost:6379/0"),
+        decode_responses=True,
+    )
     yield
     state.clear()
 
@@ -119,3 +129,31 @@ def get_itinerary(itinerary_id: uuid.UUID):
     if row is None:
         raise HTTPException(status_code=404, detail="Itinerary not found")
     return ItineraryResponse(id=str(row.id), **row.plan)
+
+
+@app.post("/pool/requests", response_model=PoolRequestOut, status_code=202)
+def create_pool_request(body: PoolRequestIn):
+    if body.destination not in state["place_ids"]:
+        raise HTTPException(status_code=422, detail="Unknown destination id")
+    row = PoolRequest(rider=body.model_dump())
+    with SessionLocal() as db:
+        db.add(row)
+        db.commit()
+    try:
+        state["redis"].xadd(POOL_STREAM, {"id": str(row.id)})
+    except redis.RedisError:
+        logger.warning("Could not enqueue pool request %s; it remains pending", row.id)
+    return PoolRequestOut(id=str(row.id), status="pending")
+
+
+@app.get("/pool/requests/{request_id}", response_model=PoolRequestOut)
+def get_pool_request(request_id: uuid.UUID):
+    with SessionLocal() as db:
+        row = db.get(PoolRequest, request_id)
+    if row is None:
+        raise HTTPException(status_code=404, detail="Pool request not found")
+    return PoolRequestOut(
+        id=str(row.id),
+        status=row.status,
+        partner_id=str(row.partner_id) if row.partner_id else None,
+    )

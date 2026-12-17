@@ -52,3 +52,18 @@ class ItineraryResponse(BaseModel):
     id: str
     is_raining: bool
     days: list[ItineraryDay]
+
+class PoolRequestIn(BaseModel):
+    user_type: str = Field(pattern="^(single|couple|family)$")
+    budget: str = Field(pattern=LEVELS)
+    smoker: bool
+    lat: float = Field(ge=28.0, le=29.2)
+    lon: float = Field(ge=76.5, le=77.8)
+    destination: str  # place id
+    depart_hour: float = Field(ge=0, le=24)
+
+
+class PoolRequestOut(BaseModel):
+    id: str
+    status: str
+    partner_id: str | None = None

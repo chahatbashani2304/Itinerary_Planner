@@ -1,6 +1,7 @@
 node_modules/
 build/
 .env
+.env.example
 .env.*
 __pycache__/
 *.log
