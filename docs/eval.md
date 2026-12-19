@@ -23,3 +23,14 @@ See `docs/eval_results.md` (regenerate with `python -m evaluation.report`).
 - 12 personas show a trend, not statistical significance.
 - Labels come from one person and encode a judgement of situational fit.
 - The ablation changes one feature at a time on a small sample.
+
+## Learned ranker (LightGBM LambdaRank)
+- Setup: leave-one-persona-out over 8 dev personas, 12 features (semantic score and rank, category match, proximity, distance, rating, safety, time, crowd, budget, outdoor). The rain gate stays a rule. Hyperparameters fixed in advance (4 leaves, 60 trees) and not tuned.
+- Result: mean nDCG@5 0.569 (dry-only 0.559) against 0.752 (0.733) for the hand-weighted ranker and 0.720 for semantic search alone on dry personas.
+- Negative control: the same pipeline trained on shuffled labels scored 0.229, so the model learns real signal, but not enough.
+- Feature-group ablation (leave-one-persona-out, nDCG@5, all / dry only):
+  semantic only 0.714 / 0.690; + category match 0.670 / 0.673; + proximity and distance 0.661 / 0.692; all 12 features 0.569 / 0.559.
+  Reference: plain semantic search 0.720 dry-only, hand-weighted ranker 0.733 dry-only.
+- Reading: with semantic features alone the learned model lands near plain semantic search. The first three rows differ by less than the noise level on 7-8 personas. The only large drop comes when the remaining context features (rating, safety, time, crowd, budget, outdoor) are added, which fits the finding that these are query-independent priors that a small training set fits but does not generalise.
+- Not isolated: I did not test which of those six features causes the drop. The conclusion rests on a single grouped comparison.
+- Decision: the learned ranker is not used. 7 training queries per fold are too few. More labelled queries (about 20-30) are the next step, not more modelling.
